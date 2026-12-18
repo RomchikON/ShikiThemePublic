@@ -1293,14 +1293,10 @@
     border-left: 3px solid #ffffff !important;
   }
 
-  /* Keep comment editor immune to diagonal XOR beams (z-index: 18 > beams 14-16) */
   .profile-head[data-user-id="1524951"] ~ .profile-content .editor-container {
-    position: relative;
-    z-index: 18;
     margin-top: 20px;
-    padding: 20px;
-    background: #000000 !important;
-    border: 1px solid #303030 !important;
+    padding-top: 20px;
+    border-top: 1px solid #262626;
   }
 
   .profile-head[data-user-id="1524951"] ~ .profile-content .b-options-floated .action {
@@ -1315,7 +1311,10 @@
     color: #ffffff;
   }
 
+  /* Only the editing toolbar (.menubar) and input box are immune to XOR beams */
   .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .menubar {
+    position: relative;
+    z-index: 18;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1370,19 +1369,33 @@
     letter-spacing: 0.04em;
   }
 
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .body,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .editor-area,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .ProseMirror,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 [contenteditable="true"],
   .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 textarea,
   .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .textarea {
+    position: relative;
+    z-index: 18;
     width: 100%;
     min-height: 96px;
     padding: 12px 14px;
     resize: none !important;
     background: #050505 !important;
+    background-color: #050505 !important;
     color: #ffffff !important;
     border: 1px solid #3c3c3c !important;
     border-radius: 0 !important;
     font-family: var(--op-font-body);
     font-size: 14px;
     outline: none;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .body textarea,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .body [contenteditable="true"],
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .ProseMirror * {
+    background: transparent !important;
+    color: #ffffff !important;
   }
 
   .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 textarea:focus {
