@@ -1450,9 +1450,59 @@
     color: #ffffff;
   }
 
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .menubar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    margin-bottom: 8px;
+    background: #080808 !important;
+    border: 1px solid #303030 !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .menubar .group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0 !important;
+    padding-right: 6px;
+    border-right: 1px solid #262626;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .menubar .group:last-of-type {
+    border-right: none;
+    padding-right: 0;
+  }
+
   .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .menubar .icon {
-    background: #1a1a1a !important;
-    border: 1px solid #333333;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px !important;
+    background: transparent !important;
+    color: #e5e5e5 !important;
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transition: background-color 0.16s var(--op-ease-ui), color 0.16s var(--op-ease-ui), border-color 0.16s var(--op-ease-ui);
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .menubar .icon:hover,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .menubar .icon.active {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #ffffff !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .menubar .icon.preview,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .menubar .icon.source {
+    border: 1px solid #333333 !important;
+    font-family: var(--op-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
   }
 
   .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 textarea,
@@ -1497,7 +1547,23 @@
   .profile-head[data-user-id="1524951"] ~ .profile-content .b-offtopic_marker {
     font-family: var(--op-font-mono);
     font-size: 12px;
-    color: #c2c2c2;
+    color: #c2c2c2 !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-offtopic_marker {
+    background: #000000 !important;
+    border: 1px solid #404040 !important;
+    border-radius: 0 !important;
+    padding: 3px 10px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-offtopic_marker:hover,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-offtopic_marker.active {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #ffffff !important;
   }
 
   /* Footer */
