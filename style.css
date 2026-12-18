@@ -9,7 +9,7 @@
    from `.profile-head[data-user-id="YOUR_ID"]`.
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800;900&display=swap");
 
 @media {
   /* ========================================================================
@@ -29,7 +29,7 @@
     /* Cyrillic-complete typography */
     --op-font-display: "Unbounded", "Inter", sans-serif;
     --op-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --op-font-mono: "JetBrains Mono", "Consolas", monospace;
+    --op-font-mono: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
     /* Motion & geometry (3A Classic Interference — 180 Hz-smooth prime polyrhythm) */
     --op-ease: cubic-bezier(0.37, 0, 0.63, 1);
