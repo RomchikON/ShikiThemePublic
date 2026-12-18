@@ -477,11 +477,18 @@
   }
 
   .profile-head[data-user-id="1524951"] .c-brief header.head .notice > span::after {
-    content: "";
-    display: inline-block;
-    width: 4px;
-    height: 4px;
-    background: #ffffff;
+    content: "" !important;
+    display: inline-block !important;
+    width: 3px !important;
+    height: 3px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: #ffffff !important;
+    box-shadow: 0 5px 0 #ffffff;
+    transform: translateY(-2.5px);
+    font-size: 0 !important;
+    line-height: 0 !important;
   }
 
   .profile-head[data-user-id="1524951"] .c-brief header.head .notice > span:last-child::after {
