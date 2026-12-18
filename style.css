@@ -1049,6 +1049,38 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-2 > .c-column {
+    float: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-achievements,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-authors {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-franchises {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-franchises .b-badge {
+    float: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
     margin: 0 !important;
   }
 
@@ -1110,14 +1142,7 @@
     border-color: #ffffff !important;
   }
 
-  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-franchises {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 6px !important;
-  }
-
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-franchises .b-badge {
-    margin: 0 !important;
     border: 1px solid #3c3c3c !important;
   }
 
@@ -1401,18 +1426,30 @@
 
   /* Edge controls (.b-to-top / .b-feedback) */
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-to-top {
-    width: 24px;
+    width: 32px;
     z-index: 30;
     opacity: 1;
+    background: transparent !important;
   }
 
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-to-top .slide {
-    background: #000000 !important;
-    border-right: 1px solid #303030;
+    background: transparent !important;
+    border-right: none !important;
   }
 
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-to-top:hover .slide {
+    background: rgba(0, 0, 0, 0.35) !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-to-top .arrow {
+    background: #000000 !important;
+    border: 1px solid #404040 !important;
+    padding: 4px !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-to-top:hover .arrow {
     background: #ffffff !important;
+    border-color: #ffffff !important;
   }
 
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-to-top .arrow::before {
