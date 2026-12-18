@@ -1,0 +1,1770 @@
+/* ==========================================================================
+   OP-ART INTERFERENCE — Shikimori Monochrome Kinetic Profile Theme (3A Classic)
+   Target User : RomchikON
+   User ID     : 1524951
+   Scope       : Profile page only (.p-profiles-show)
+
+   TO REUSE FOR ANOTHER ACCOUNT:
+   Replace every occurrence of `1524951` in this file with your numeric ID
+   from `.profile-head[data-user-id="YOUR_ID"]`.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800;900&display=swap");
+
+@media {
+  /* ========================================================================
+     01. DESIGN TOKENS & SYSTEM COLOR MODE OVERRIDE (LIGHT + DARK)
+     ======================================================================== */
+  :root {
+    --op-void: #000000;
+    --op-white: #ffffff;
+    --op-ink-soft: #c2c2c2;      /* Inverts to #3d3d3d (~10.7:1 both ways) */
+    --op-ink-on-white: #3d3d3d;  /* High contrast on inverted white cards */
+    --op-grid: #2a2a2a;          /* Inverts to #d5d5d5 (clean rule on white) */
+    --op-grid-strong: #404040;
+    --op-bar-mid: #c2c2c2;
+    --op-bar-low: #525252;
+    --op-bar-zero: #1f1f1f;
+
+    /* Cyrillic-complete typography */
+    --op-font-display: "Unbounded", "Inter", sans-serif;
+    --op-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --op-font-mono: "JetBrains Mono", "Consolas", monospace;
+
+    /* Motion & geometry (3A Classic Interference — 180 Hz-smooth prime polyrhythm) */
+    --op-ease: cubic-bezier(0.37, 0, 0.63, 1);
+    --op-ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --op-wave-size: 240px; /* Native SVG tile size — avoids blurry resampling */
+    --op-wave-half: 120px;
+    --op-wave-angle: -32deg;
+    --op-wave-dur: 22s;
+
+    --op-stripe-shift: -300px;
+    --op-stripe-dur: 18s; /* Faster than 53s to prevent 1px freeze-jump stepping on 180 Hz */
+
+    --op-beam1-h: 220px;
+    --op-beam1-angle: -32deg;
+    --op-beam1-from: -44vh;
+    --op-beam1-to: 42vh;
+    --op-beam1-dur: 22s;
+
+    --op-beam2-h: 112px;
+    --op-beam2-angle: -32deg;
+    --op-beam2-from: 46vh;
+    --op-beam2-to: -40vh;
+    --op-beam2-dur: 31s;
+
+    --op-diamond-size: 340px;
+    --op-diamond-dur: 24s;
+    --op-wedge-w: 520px;
+    --op-wedge-h: 170px;
+    --op-wedge-dur: 29s;
+
+    --op-duality-dur: 6s;
+    --op-page-max: 1120px;
+  }
+
+  /* Identical monochrome variables under both light & dark Shikimori themes */
+  html[data-color-mode="light"]:has(body.p-profiles-show .profile-head[data-user-id="1524951"]),
+  html[data-color-mode="dark"]:has(body.p-profiles-show .profile-head[data-user-id="1524951"]),
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]),
+  .p-profiles .profile-head[data-user-id="1524951"],
+  .p-profiles .profile-head[data-user-id="1524951"] ~ .profile-content {
+    --font-main: var(--op-font-body);
+    --font-alt: var(--op-font-display);
+    --font-code: var(--op-font-mono);
+    --link-color: #ffffff;
+    --link-hover-color: #c2c2c2;
+    --link-active-color: #ffffff;
+    --headline-background-color: transparent;
+    --headline-border-color: #2a2a2a;
+    --headline-color: #ffffff;
+    --icon-color: #ffffff;
+    --color-text: #ffffff;
+    --color-background: #000000;
+    --color-surface: #000000;
+  }
+
+  /* ========================================================================
+     02. BASE CANVAS, SCROLLBAR & ROOT-CONTEXT OP-ART SIDE FIELDS
+         html holds base #000; body stays transparent so z-index -2 and -1
+         layers render cleanly on the outer viewport without clipping.
+     ======================================================================== */
+  html:has(body.p-profiles-show .profile-head[data-user-id="1524951"]) {
+    background-color: #000000 !important;
+    overflow-x: clip;
+    scrollbar-width: thin;
+    scrollbar-color: #4a4a4a #000000;
+  }
+
+  html:has(body.p-profiles-show .profile-head[data-user-id="1524951"])::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  html:has(body.p-profiles-show .profile-head[data-user-id="1524951"])::-webkit-scrollbar-track {
+    background: #000000;
+  }
+
+  html:has(body.p-profiles-show .profile-head[data-user-id="1524951"])::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+  }
+
+  html:has(body.p-profiles-show .profile-head[data-user-id="1524951"])::-webkit-scrollbar-thumb:hover {
+    background: #ffffff;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: transparent !important;
+    color: #ffffff !important;
+    font-family: var(--op-font-body);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  .p-profiles .profile-head[data-user-id="1524951"],
+  .p-profiles .profile-head[data-user-id="1524951"] *,
+  .p-profiles .profile-head[data-user-id="1524951"] ~ .profile-content,
+  .p-profiles .profile-head[data-user-id="1524951"] ~ .profile-content * {
+    box-sizing: border-box;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) ::selection {
+    background: #ffffff;
+    color: #000000;
+    text-shadow: none;
+  }
+
+  /* Op-Art Background: pre-rendered 60fps seamless lossless WebP tile (360x360, ~278 KB)
+     Static B&W sinusoidal waves x moving perpendicular XOR diagonal stripes baked
+     directly into a tiny repeating tile — zero mix-blend-mode overhead on 1080p/2K/4K/mobile.
+     Note: if pasting style.css directly into Shikimori CSS settings (without @import),
+     loads opart-bg.webp directly from ShikiThemePublic via jsDelivr CDN */
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"])::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #000000;
+    background-image: url("https://cdn.jsdelivr.net/gh/RomchikON/ShikiThemePublic@main/opart-bg.webp");
+    background-size: 400px 600px;
+    background-repeat: repeat;
+  }
+
+  /* ========================================================================
+     03. CENTRAL MONOLITH (.l-page) & FULL-PAGE DIFFERENCE BEAMS
+         Keep .l-page free of z-index, isolation, transform, filter, opacity
+         so mix-blend-mode: difference penetrates the entire page cleanly.
+     ======================================================================== */
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page {
+    position: relative;
+    width: calc(100% - 96px);
+    max-width: var(--op-page-max);
+    margin: 0 auto;
+    padding: 0 !important;
+    background-color: #000000 !important;
+    background-image:
+      linear-gradient(
+        90deg,
+        transparent calc(25% - 1px),
+        #171717 calc(25% - 1px),
+        #171717 25%,
+        transparent 25%,
+        transparent calc(50% - 1px),
+        #1e1e1e calc(50% - 1px),
+        #1e1e1e 50%,
+        transparent 50%,
+        transparent calc(75% - 1px),
+        #171717 calc(75% - 1px),
+        #171717 75%,
+        transparent 75%
+      ) !important;
+    border-left: 1px solid #303030 !important;
+    border-right: 1px solid #303030 !important;
+    color: #ffffff;
+    overflow: visible;
+  }
+
+  /* Primary inner wrapper inside <section class="l-page"> */
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page > div {
+    position: relative;
+  }
+
+  /* Full-page diagonal beam #1 (fixed, z-index: 15, tight 145vmax width) */
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 145vmax;
+    height: var(--op-beam1-h);
+    margin-left: -72.5vmax;
+    margin-top: calc(var(--op-beam1-h) / -2);
+    z-index: 15;
+    background: #ffffff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    will-change: transform;
+    animation: op-beam-primary var(--op-beam1-dur) var(--op-ease) infinite alternate;
+  }
+
+  /* Full-page counter-phase beam #2 (fixed, z-index: 16 — XORs beam #1) */
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page::after {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 145vmax;
+    height: var(--op-beam2-h);
+    margin-left: -72.5vmax;
+    margin-top: calc(var(--op-beam2-h) / -2);
+    z-index: 16;
+    background: #ffffff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    will-change: transform;
+    animation: op-beam-secondary var(--op-beam2-dur) var(--op-ease) infinite alternate;
+  }
+
+  /* Mid-page floating diamond monolith (absolute, z-index: 14) */
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page > div::before {
+    content: "";
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: var(--op-diamond-size);
+    height: var(--op-diamond-size);
+    margin-left: calc(var(--op-diamond-size) / -2);
+    margin-top: calc(var(--op-diamond-size) / -2);
+    z-index: 14;
+    background: #ffffff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    will-change: transform;
+    animation: op-diamond-drift var(--op-diamond-dur) var(--op-ease) infinite alternate;
+  }
+
+  /* Lower-page kinetic plane crossing achievements, quote & comments */
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page > div::after {
+    content: "";
+    position: absolute;
+    top: 76%;
+    left: 50%;
+    width: var(--op-wedge-w);
+    height: var(--op-wedge-h);
+    margin-left: calc(var(--op-wedge-w) / -2);
+    margin-top: calc(var(--op-wedge-h) / -2);
+    z-index: 14;
+    background: #ffffff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    will-change: transform;
+    animation: op-wedge-drift var(--op-wedge-dur) var(--op-ease) infinite alternate;
+  }
+
+  /* Shared link rules */
+  .profile-head[data-user-id="1524951"] a,
+  .profile-head[data-user-id="1524951"] ~ .profile-content a {
+    color: inherit;
+    text-decoration: none;
+    transition:
+      color 0.22s var(--op-ease-ui),
+      background-color 0.22s var(--op-ease-ui),
+      border-color 0.22s var(--op-ease-ui);
+  }
+
+  .profile-head[data-user-id="1524951"] a:hover,
+  .profile-head[data-user-id="1524951"] ~ .profile-content a:hover {
+    text-decoration: none;
+  }
+
+  /* ========================================================================
+     04. TOP NAVIGATION BAR (.l-top_menu-v2) & SEARCH AUTOCOMPLETE
+     ======================================================================== */
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 48px;
+    padding: 0 24px;
+    background: #000000 !important;
+    border-bottom: 1px solid #303030 !important;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .logo-container {
+    color: #ffffff !important;
+    filter: grayscale(100%) brightness(1.1);
+    text-decoration: none !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .logo-container .logo::after {
+    font-family: var(--op-font-display);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown > span,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown > span a,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-icon {
+    color: #ffffff !important;
+    background: transparent !important;
+    text-decoration: none !important;
+  }
+
+  /* Apply monospace only to text labels so shikimori.woff2 icons stay intact */
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown > span:not(.menu-icon) > span,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown > span a .nickname,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-icon.forum::before {
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown > span:hover,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-icon:hover {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown > span:hover a,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown > span:hover span {
+    color: #000000 !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search {
+    position: relative;
+    flex: 1 1 320px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .field {
+    background: #0a0a0a !important;
+    border: 1px solid #303030 !important;
+    border-radius: 0 !important;
+    padding: 5px 12px;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .field:focus-within {
+    border-color: #ffffff !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search input {
+    background: transparent !important;
+    color: #ffffff !important;
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    border: none !important;
+    outline: none !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search input::placeholder {
+    color: #9e9e9e !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .clear,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-marker {
+    color: var(--op-ink-soft) !important;
+    background: transparent !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .clear:hover,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-marker:hover {
+    color: #ffffff !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .hotkey-marker {
+    background: #141414 !important;
+    color: var(--op-ink-soft) !important;
+    border-color: #383838 !important;
+    border-radius: 0 !important;
+  }
+
+  /* Search results autocomplete popup */
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results {
+    background: #050505 !important;
+    border: 1px solid #383838 !important;
+    border-top: none !important;
+    border-radius: 0 !important;
+    color: #ffffff !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results:empty,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results:has(> .inner:empty) {
+    border: none !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .inner {
+    background: #050505 !important;
+    color: #ffffff !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .search-mode {
+    background: #0f0f0f !important;
+    color: var(--op-ink-soft) !important;
+    border-top: 1px solid #262626 !important;
+    border-bottom: 1px solid #262626 !important;
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .search-mode:hover,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .search-mode.active {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item {
+    background: #050505 !important;
+    border-top: 1px solid #262626 !important;
+    color: #ffffff !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item:hover,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item.active {
+    background: #1a1a1a !important;
+    color: #ffffff !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item .image img {
+    filter: none !important;
+    border: 1px solid #303030;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results a,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-link {
+    color: #ffffff !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item .line,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item .key,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item .value {
+    color: var(--op-ink-soft) !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-anime_status_tag,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-tag,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-user_rate {
+    background: #141414 !important;
+    border: 1px solid #404040 !important;
+    color: #ffffff !important;
+    border-radius: 0 !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .nothing_found,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .empty,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .searching,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-ajax {
+    background: #050505 !important;
+    color: var(--op-ink-soft) !important;
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .submenu {
+    background: #000000 !important;
+    border: 1px solid #383838 !important;
+    border-radius: 0 !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .submenu .legend {
+    background: #111111 !important;
+    color: #c2c2c2 !important;
+    border-bottom: 1px solid #262626 !important;
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .submenu a {
+    color: #ffffff !important;
+    font-family: var(--op-font-body);
+    font-size: 13px;
+    text-decoration: none !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .submenu a:hover {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown.profile img {
+    border: 1px solid #4d4d4d;
+    border-radius: 50%;
+  }
+
+  /* ========================================================================
+     05. SHARED EDITORIAL SUBHEADLINES & STRICT MONOCHROME MEDIA
+     ======================================================================== */
+  .profile-head[data-user-id="1524951"] .subheadline,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .subheadline,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .headline,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .midheadline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px 0 !important;
+    padding: 0 0 10px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #303030 !important;
+    font-family: var(--op-font-display) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: #ffffff !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Crisp dual-square mark echoing avatar geometry */
+  .profile-head[data-user-id="1524951"] .subheadline::before,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .subheadline::before,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .headline::before {
+    content: "";
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 4px;
+    height: 4px;
+    background: currentColor;
+    box-shadow: 0 6px 0 currentColor;
+    transform: translateY(-3px);
+  }
+
+  .profile-head[data-user-id="1524951"] .subheadline a,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .subheadline a {
+    color: inherit !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .profile-head[data-user-id="1524951"] .subheadline a::after,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .subheadline a::after {
+    content: "↗";
+    font-family: var(--op-font-mono);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* Keep anime banners/posters, club icons, friend avatars & badges in full color
+     and immune to mix-blend-mode: difference beams (z-index: 18 > beams 14-16, < menu 40) */
+  .profile-head[data-user-id="1524951"] .c-history img,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .cc-friends img,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-clubs img,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .cc-favourites img,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements img,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-comments img {
+    filter: none !important;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry img,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .cc-friends .b-user img,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-clubs .b-club img,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .cc-favourites .b-catalog_entry img,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-franchises .b-badge,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-comments .b-comment img {
+    position: relative;
+    z-index: 18;
+  }
+
+  /* ========================================================================
+     06. HERO (.profile-head .c-brief) & CONTRAST DASHBOARD ROW
+         .c-info = pure black card | .c-history = inverted pure white card
+     ======================================================================== */
+  .p-profiles .profile-head[data-user-id="1524951"] {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-areas:
+      "brief brief"
+      "info history";
+    gap: 24px;
+    padding: 0 28px 28px 28px;
+    margin: 0;
+    background: transparent;
+    border-bottom: 1px solid #2a2a2a;
+    overflow: visible;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief {
+    grid-area: brief;
+    margin: 0 -28px 0 -28px;
+    padding: 64px 32px 54px;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    text-align: center;
+    background: transparent;
+    border-bottom: 1px solid #2a2a2a;
+    overflow: visible;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief .avatar {
+    float: none !important;
+    margin: 0 !important;
+    width: 148px;
+    height: 148px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief .avatar > img {
+    display: block;
+    width: 148px;
+    height: 148px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background: #000000;
+  }
+
+  /* Hide hero profile-actions dock */
+  .profile-head[data-user-id="1524951"] .c-brief .avatar .profile-actions {
+    display: none !important;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief header.head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief header.head h1 {
+    margin: 0;
+    padding: 0;
+    font-family: var(--op-font-display);
+    font-size: clamp(2.4rem, 5.4vw, 4.45rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief header.head .notice {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-family: var(--op-font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--op-ink-soft) !important;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief header.head .notice span {
+    color: inherit !important;
+    margin-right: 0 !important;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief header.head .notice > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief header.head .notice > span::after {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    background: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief header.head .notice > span:last-child::after {
+    display: none;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief header.head .notice .dotted {
+    border-bottom: 1px dotted #c2c2c2;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-mobile-actions {
+    grid-area: mobile;
+    display: none;
+    gap: 8px;
+  }
+
+  /* --- Black card: Anime stats (.c-info) --- */
+  .profile-head[data-user-id="1524951"] .c-info {
+    grid-area: info;
+    margin: 0 !important;
+    padding: 24px;
+    background: #000000;
+    border: 1px solid #303030;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar {
+    margin: 0;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .compatibility {
+    float: right;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .compatibility a {
+    display: inline-block;
+    padding: 4px 10px;
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: #000000;
+    border: 1px solid #404040;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .compatibility a:hover {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar > a.title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-family: var(--op-font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar > a.title::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    background: #ffffff;
+    box-shadow: 0 6px 0 #ffffff;
+    transform: translateY(-3px);
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar.anime .bar {
+    display: flex;
+    width: 100%;
+    height: 28px;
+    background: #141414;
+    border: 1px solid #3c3c3c;
+    margin-bottom: 16px;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar.anime .bar > div {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar.anime .bar .first {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar.anime .bar .second {
+    background-color: #161616 !important;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      #3c3c3c 0px,
+      #3c3c3c 3px,
+      #101010 3px,
+      #101010 8px
+    ) !important;
+    color: #ffffff !important;
+    border-left: 1px solid #000000;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar.anime .bar .third {
+    background-color: #2e2e2e !important;
+    color: #ffffff !important;
+    border-left: 1px solid #000000;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name {
+    position: relative;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #000000;
+    border: 1px solid #2e2e2e;
+    overflow: hidden;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    font-family: var(--op-font-body);
+    font-size: 13px;
+    color: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name a::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    background: #525252;
+    border: 1px solid #c2c2c2;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name[data-type="completed"] a::before {
+    background: #ffffff;
+    border-color: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name[data-type*="watching"] a::before {
+    background: #000000;
+    border: 2px solid #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name[data-type="planned"] a::before {
+    background: repeating-linear-gradient(-45deg, #ffffff 0 2px, #000000 2px 4px);
+    border-color: #c2c2c2;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name[data-type="dropped"] a::before {
+    background: #1a1a1a;
+    border-color: #606060;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name:hover a,
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name:hover .size {
+    color: #000000;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name .size {
+    margin-left: auto;
+    font-family: var(--op-font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name .size::before,
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name .size::after {
+    display: none;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-additionals {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 !important;
+    padding-top: 14px;
+    border-top: 1px solid #2a2a2a;
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    color: #c2c2c2;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-additionals b {
+    color: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-additionals a {
+    padding: 3px 9px;
+    border: 1px solid #404040;
+    color: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-additionals a:hover {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+  }
+
+  /* --- Inverted pure white card: History (.c-history) --- */
+  .profile-head[data-user-id="1524951"] .c-history {
+    grid-area: history;
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 24px;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #ffffff !important;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .subheadline {
+    color: #000000 !important;
+    border-bottom: 1px solid #000000 !important;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry {
+    margin: 0 !important;
+    padding: 12px 10px !important;
+    border: none !important;
+    border-bottom: 1px solid #d4d4d4 !important;
+    overflow: hidden;
+    transition: background-color 0.2s var(--op-ease-ui), color 0.2s var(--op-ease-ui);
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry:last-child {
+    border-bottom: none !important;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry > a {
+    display: block;
+    color: #000000 !important;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry img {
+    width: 44px;
+    height: 62px;
+    object-fit: cover;
+    float: left;
+    margin-right: 12px;
+    border: 1px solid #000000;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry .title .name-ru {
+    display: block;
+    font-family: var(--op-font-body);
+    font-size: 14px;
+    font-weight: 700;
+    color: #000000;
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry .title .name-en {
+    display: none;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry .misc {
+    display: block;
+    font-family: var(--op-font-body);
+    font-size: 12.5px;
+    color: var(--op-ink-on-white) !important;
+    line-height: 1.4;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry time.date {
+    margin-top: 3px;
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    color: var(--op-ink-on-white) !important;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry:hover {
+    background: #000000;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry:hover > a,
+  .profile-head[data-user-id="1524951"] .c-history .entry:hover .title .name-ru,
+  .profile-head[data-user-id="1524951"] .c-history .entry:hover .misc,
+  .profile-head[data-user-id="1524951"] .c-history .entry:hover time.date {
+    color: #ffffff !important;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry:hover img {
+    border-color: #ffffff;
+  }
+
+  /* ========================================================================
+     07. PROFILE CONTENT GRID: LIFETIME, ACTIVITY, FRIENDS, CLUBS, FAVOURITES
+     ======================================================================== */
+  .profile-head[data-user-id="1524951"] ~ .profile-content {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .cc-2.block {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 24px;
+    margin: 0 !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .c-column.c-left,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .c-column.c-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .lifetime.b-stats_bar,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .c-right .cc-2a > .c-column,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .c-right > .block {
+    margin: 0 !important;
+    padding: 24px;
+    background: #000000;
+    border: 1px solid #303030;
+  }
+
+  /* Lifetime progress bar */
+  .profile-head[data-user-id="1524951"] ~ .profile-content .lifetime .title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .lifetime .title .value {
+    font-family: var(--op-font-display);
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+    border-bottom: 1px dotted #c2c2c2;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .lifetime .title .label {
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #c2c2c2;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .lifetime .bar {
+    position: relative;
+    display: flex;
+    height: 14px;
+    background: #141414;
+    border: 1px solid #3c3c3c;
+    margin: 0 0 12px 0;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .lifetime .bar .first {
+    background: #ffffff !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .lifetime .bar .third {
+    background: #111111 !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .lifetime .times {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    color: #c2c2c2;
+    font-weight: 400;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .lifetime .times .time.checked {
+    color: #ffffff;
+    font-weight: 700;
+    border-bottom: 1px solid #ffffff;
+  }
+
+  /* Activity vertical bar graph */
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity .title {
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #303030;
+    font-family: var(--op-font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity .title::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    background: #ffffff;
+    box-shadow: 0 6px 0 #ffffff;
+    transform: translateY(-3px);
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity .graph.vertical {
+    height: 118px;
+    gap: 3px;
+    padding-bottom: 1px;
+    border-bottom: 1px solid #3c3c3c;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity .graph.vertical .line .bar {
+    background: var(--op-bar-low) !important;
+    transition: background-color 0.18s var(--op-ease-ui);
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity .graph.vertical .line .bar.s0 {
+    background: var(--op-bar-zero) !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity .graph.vertical .line .bar.s2 {
+    background: var(--op-bar-mid) !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity .graph.vertical .line .bar.s3 {
+    background: #ffffff !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity .graph.vertical .line:hover .bar {
+    background: #ffffff !important;
+  }
+
+  /* Friends, Clubs & Favourites */
+  .profile-head[data-user-id="1524951"] ~ .profile-content .c-right .cc-2a {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 0 !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .cc-friends,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-clubs {
+    gap: 8px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .cc-friends img {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #3c3c3c;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .cc-friends .b-user:hover img,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-clubs .b-club:hover img {
+    border-color: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-clubs img {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #3c3c3c;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .cc-favourites .b-catalog_entry img {
+    border: 1px solid #303030;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .cc-favourites .b-catalog_entry:hover img {
+    border-color: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-nothing_here {
+    margin: 0;
+    padding: 14px 0;
+    font-family: var(--op-font-mono);
+    font-size: 13px;
+    color: #c2c2c2;
+  }
+
+  /* ========================================================================
+     08. ACHIEVEMENTS (.block.achievements) — ZERO COLOR LEAKS
+     ======================================================================== */
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements {
+    margin: 0 !important;
+    padding: 24px;
+    background: #000000;
+    border: 1px solid #303030;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0 !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #262626;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .header .title {
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .header .size {
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    color: #c2c2c2;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement .border {
+    border: 2px solid #404040 !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.level-1 .border,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.level-2 .border,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.level-3 .border,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement:hover .border {
+    border-color: #ffffff !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-franchises .b-badge {
+    border: 1px solid #3c3c3c;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-franchises .b-badge.level-1,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-franchises .b-badge:hover {
+    border-color: #ffffff;
+  }
+
+  /* ========================================================================
+     09. BLOCK «О СЕБЕ» (.about.block) — QUOTE ONLY (NO CARDS / SCALES)
+     ======================================================================== */
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent;
+    border: none;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .se-about > br,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .se-manifesto > br {
+    display: none !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .se-manifesto {
+    padding: 52px 28px;
+    background: #000000;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    text-align: center;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .se-quote {
+    font-family: var(--op-font-display);
+    font-size: clamp(1.05rem, 1.88vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.48;
+    letter-spacing: 0.01em;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    vertical-align: baseline;
+    min-width: 7ch;
+    padding: 0.04em 0.16em 0.08em;
+    margin: 0 0.08em;
+    background: #000000;
+    overflow: clip;
+  }
+
+  /* Optical shutter switching порядку <-> хаосу via pure difference */
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+    mix-blend-mode: difference;
+    transform-origin: left center;
+    transform: scaleX(0);
+    pointer-events: none;
+    will-change: transform;
+    animation: op-duality-curtain var(--op-duality-dur) var(--op-ease-ui) infinite;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > i {
+    display: none;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > b {
+    grid-area: 1 / 1;
+    color: #ffffff;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > b:first-of-type {
+    animation: op-duality-order var(--op-duality-dur) linear infinite;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > b:last-of-type {
+    opacity: 0;
+    animation: op-duality-chaos var(--op-duality-dur) linear infinite;
+  }
+
+  /* ========================================================================
+     10. COMMENTS, SPOILERS, EDITOR (resize: none), FOOTER & EDGE CONTROLS
+     ======================================================================== */
+  .profile-head[data-user-id="1524951"] ~ .profile-content > .block:last-child {
+    margin: 0 !important;
+    padding: 24px;
+    background: #000000;
+    border: 1px solid #303030;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-comments .b-comment {
+    padding: 14px 0;
+    border-bottom: 1px solid #262626;
+    color: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-comments .b-comment time {
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    color: #c2c2c2;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-spoiler_block > span {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border: 1px solid #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-spoiler_block > div {
+    background: #0a0a0a !important;
+    color: #ffffff !important;
+    border: 1px solid #303030;
+    border-left: 3px solid #ffffff !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .editor-container {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #262626;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-options-floated .action {
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    color: #c2c2c2;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-options-floated .action:hover {
+    color: #ffffff;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .menubar .icon {
+    background: #1a1a1a !important;
+    border: 1px solid #333333;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 textarea,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .textarea {
+    width: 100%;
+    min-height: 96px;
+    padding: 12px 14px;
+    resize: none !important;
+    background: #050505 !important;
+    color: #ffffff !important;
+    border: 1px solid #3c3c3c !important;
+    border-radius: 0 !important;
+    font-family: var(--op-font-body);
+    font-size: 14px;
+    outline: none;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 textarea:focus {
+    border-color: #ffffff !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .btn-primary {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 0 !important;
+    padding: 9px 22px;
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 .btn-primary:hover {
+    background: #000000 !important;
+    color: #ffffff !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-shiki_editor-v2 footer .hide,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-offtopic_marker {
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    color: #c2c2c2;
+  }
+
+  /* Footer */
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-footer {
+    margin: 0 !important;
+    padding: 20px 28px !important;
+    background: #000000;
+    border-top: 1px solid #303030 !important;
+    color: #c2c2c2 !important;
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-footer a {
+    color: #ffffff !important;
+  }
+
+  /* Edge controls (.b-to-top / .b-feedback) */
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-to-top {
+    width: 24px;
+    z-index: 30;
+    opacity: 1;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-to-top .slide {
+    background: #000000 !important;
+    border-right: 1px solid #303030;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-to-top:hover .slide {
+    background: #ffffff !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-to-top .arrow::before {
+    color: #ffffff !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-to-top:hover .arrow::before {
+    color: #000000 !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback {
+    z-index: 30;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback .marker-positioner {
+    background: #000000 !important;
+    border: 1px solid #404040;
+    border-right: none;
+    color: #ffffff !important;
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+  }
+
+  /* ========================================================================
+     11. GPU KEYFRAMES — LIGHTWEIGHT 180 Hz MOTION
+     ======================================================================== */
+  @keyframes op-beam-primary {
+    0% {
+      transform: rotate(var(--op-beam1-angle)) translate3d(0, var(--op-beam1-from), 0);
+    }
+    100% {
+      transform: rotate(var(--op-beam1-angle)) translate3d(0, var(--op-beam1-to), 0);
+    }
+  }
+
+  @keyframes op-beam-secondary {
+    0% {
+      transform: rotate(var(--op-beam2-angle)) translate3d(0, var(--op-beam2-from), 0);
+    }
+    100% {
+      transform: rotate(var(--op-beam2-angle)) translate3d(0, var(--op-beam2-to), 0);
+    }
+  }
+
+  @keyframes op-diamond-drift {
+    0% {
+      transform: translate3d(-340px, -110px, 0) rotate(45deg);
+    }
+    50% {
+      transform: translate3d(180px, 40px, 0) rotate(45deg);
+    }
+    100% {
+      transform: translate3d(320px, 160px, 0) rotate(45deg);
+    }
+  }
+
+  @keyframes op-wedge-drift {
+    0% {
+      transform: translate3d(260px, -90px, 0) rotate(-18deg);
+    }
+    50% {
+      transform: translate3d(-40px, 20px, 0) rotate(-18deg);
+    }
+    100% {
+      transform: translate3d(-260px, 80px, 0) rotate(-18deg);
+    }
+  }
+
+  @keyframes op-duality-curtain {
+    0%, 34% {
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    43%, 47% {
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+    47.01% {
+      transform-origin: right center;
+      transform: scaleX(1);
+    }
+    56%, 84% {
+      transform-origin: right center;
+      transform: scaleX(0);
+    }
+    92%, 96% {
+      transform-origin: right center;
+      transform: scaleX(1);
+    }
+    96.01% {
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+    100% {
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes op-duality-order {
+    0%, 44.9% { opacity: 1; }
+    45%, 93.9% { opacity: 0; }
+    94%, 100% { opacity: 1; }
+  }
+
+  @keyframes op-duality-chaos {
+    0%, 44.9% { opacity: 0; }
+    45%, 93.9% { opacity: 1; }
+    94%, 100% { opacity: 0; }
+  }
+}
+
+/* ==========================================================================
+   12. RESPONSIVE BREAKPOINTS (1366px / 1023px / 767px / 390px)
+   ========================================================================== */
+@media (max-width: 1366px) {
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page {
+    width: calc(100% - 140px);
+    max-width: 1080px;
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --op-beam1-h: 148px;
+    --op-beam2-h: 82px;
+    --op-diamond-size: 240px;
+    --op-wedge-w: 360px;
+    --op-wedge-h: 120px;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page {
+    width: calc(100% - 48px);
+  }
+
+  .p-profiles .profile-head[data-user-id="1524951"] {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "brief"
+      "info"
+      "history";
+    padding: 0 20px 24px 20px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief {
+    margin: 0 -20px 0 -20px;
+    min-height: 310px;
+    padding: 48px 20px 40px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content {
+    padding: 20px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .cc-2.block,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .se-quote {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --op-beam1-h: 96px;
+    --op-beam2-h: 54px;
+    --op-diamond-size: 160px;
+    --op-wedge-w: 240px;
+    --op-wedge-h: 90px;
+  }
+
+  /* Side Op-Art margins are 100% covered by full-width .l-page on mobile — disable to save GPU */
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"])::before,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"])::after {
+    display: none !important;
+    animation: none !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page {
+    width: 100%;
+    border-left: none !important;
+    border-right: none !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .p-profiles .profile-head[data-user-id="1524951"] {
+    grid-template-areas:
+      "brief"
+      "mobile"
+      "info"
+      "history";
+    padding: 0 14px 20px 14px;
+    gap: 16px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief {
+    margin: 0 -14px 0 -14px;
+    min-height: 270px;
+    padding: 36px 14px 32px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief .avatar,
+  .profile-head[data-user-id="1524951"] .c-brief .avatar > img {
+    width: 116px;
+    height: 116px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-mobile-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-mobile-actions a {
+    padding: 9px 10px;
+    background: #000000;
+    border: 1px solid #3c3c3c;
+    color: #ffffff;
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .compatibility {
+    float: none;
+    margin-bottom: 12px;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .c-right .cc-2a {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content {
+    padding: 14px;
+    gap: 16px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .se-manifesto {
+    padding: 36px 16px;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-to-top,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback {
+    display: none;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-footer {
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 14px !important;
+  }
+}
+
+/* ==========================================================================
+   13. REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"])::before {
+    background-image: none;
+    background-color: #000000;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page::before,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page::after,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page > div::before,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page > div::after,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word::after,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > b {
+    animation: none !important;
+  }
+}
