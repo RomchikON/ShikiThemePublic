@@ -819,6 +819,7 @@
   .profile-head[data-user-id="1524951"] ~ .profile-content .cc-2.block {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: stretch;
     gap: 24px;
     margin: 0 !important;
   }
@@ -968,8 +969,25 @@
     background: #ffffff !important;
   }
 
+  .profile-head[data-user-id="1524951"] ~ .profile-content .c-left > .activity,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .c-right > .block {
+    flex: 1 1 auto;
+  }
+
   .profile-head[data-user-id="1524951"] ~ .profile-content .activity .graph.vertical .line:hover .bar {
     background: #ffffff !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity .graph.vertical .x_label,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity .graph.vertical .label,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity .graph.vertical text,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity .x_label {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    opacity: 1 !important;
+    font-family: var(--op-font-mono) !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
   }
 
   /* Friends, Clubs & Favourites */
@@ -1275,10 +1293,14 @@
     border-left: 3px solid #ffffff !important;
   }
 
+  /* Keep comment editor immune to diagonal XOR beams (z-index: 18 > beams 14-16) */
   .profile-head[data-user-id="1524951"] ~ .profile-content .editor-container {
+    position: relative;
+    z-index: 18;
     margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid #262626;
+    padding: 20px;
+    background: #000000 !important;
+    border: 1px solid #303030 !important;
   }
 
   .profile-head[data-user-id="1524951"] ~ .profile-content .b-options-floated .action {
