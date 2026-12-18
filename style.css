@@ -146,7 +146,7 @@
      Static B&W sinusoidal waves x moving perpendicular XOR diagonal stripes baked
      directly into a tiny repeating tile — zero mix-blend-mode overhead on 1080p/2K/4K/mobile.
      Note: if pasting style.css directly into Shikimori CSS settings (without @import),
-     loads opart-bg.webp directly from ShikiThemePublic via jsDelivr CDN */
+     replace ./opart-bg.webp with https://cdn.jsdelivr.net/gh/RomchikON/ShikiTheme@main/opart-bg.webp */
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"])::before {
     content: "";
     position: fixed;
@@ -154,7 +154,7 @@
     z-index: 0;
     pointer-events: none;
     background-color: #000000 !important;
-    background-image: url("https://cdn.jsdelivr.net/gh/RomchikON/ShikiThemePublic@main/opart-bg.webp") !important;
+    background-image: url("https://raw.githubusercontent.com/RomchikON/ShikiThemePublic/main/opart-bg.webp") !important;
     background-size: 400px 600px !important;
     background-repeat: repeat !important;
   }
@@ -1356,22 +1356,26 @@
     animation: op-duality-curtain var(--op-duality-dur) var(--op-ease-ui) infinite;
   }
 
-  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > i {
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > i,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > em {
     display: none;
   }
 
-  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > b {
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > b,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > strong {
     grid-area: 1 / 1;
     color: #ffffff;
     font-weight: 800;
     white-space: nowrap;
   }
 
-  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > b:first-of-type {
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > b:first-of-type,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > strong:first-of-type {
     animation: op-duality-order var(--op-duality-dur) linear infinite;
   }
 
-  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > b:last-of-type {
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > b:last-of-type,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > strong:last-of-type {
     opacity: 0;
     animation: op-duality-chaos var(--op-duality-dur) linear infinite;
   }
@@ -1803,7 +1807,8 @@
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page > div::before,
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page > div::after,
   .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word::after,
-  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > b {
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > b,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .duality-word > strong {
     animation: none !important;
   }
 }
