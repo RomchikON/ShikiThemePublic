@@ -127,6 +127,10 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+    z-index: auto !important;
+    isolation: auto !important;
+    transform: none !important;
+    filter: none !important;
   }
 
   .p-profiles .profile-head[data-user-id="1524951"],
@@ -166,6 +170,13 @@
      ======================================================================== */
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page {
     position: relative;
+    z-index: auto !important;
+    isolation: auto !important;
+    transform: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    contain: none !important;
+    opacity: 1 !important;
     width: calc(100% - 96px);
     max-width: var(--op-page-max);
     margin: 0 auto;
