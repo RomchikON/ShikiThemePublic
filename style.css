@@ -298,233 +298,6 @@
   }
 
   /* ========================================================================
-     04. TOP NAVIGATION BAR (.l-top_menu-v2) & SEARCH AUTOCOMPLETE
-     ======================================================================== */
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    height: 48px;
-    padding: 0 24px;
-    background: #000000 !important;
-    border-bottom: 1px solid #303030 !important;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .logo-container {
-    color: #ffffff !important;
-    filter: grayscale(100%) brightness(1.1);
-    text-decoration: none !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .logo-container .logo::after {
-    font-family: var(--op-font-display);
-    font-weight: 800;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown > span,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown > span a,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-icon {
-    color: #ffffff !important;
-    background: transparent !important;
-    text-decoration: none !important;
-  }
-
-  /* Apply monospace only to text labels so shikimori.woff2 icons stay intact */
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown > span:not(.menu-icon) > span,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown > span a .nickname,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-icon.forum::before {
-    font-family: var(--op-font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown > span:hover,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-icon:hover {
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown > span:hover a,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown > span:hover span {
-    color: #000000 !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search {
-    position: relative;
-    flex: 1 1 320px;
-    max-width: 440px;
-    margin: 0 auto;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .field {
-    background: #0a0a0a !important;
-    border: 1px solid #303030 !important;
-    border-radius: 0 !important;
-    padding: 5px 12px;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .field:focus-within {
-    border-color: #ffffff !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search input {
-    background: transparent !important;
-    color: #ffffff !important;
-    font-family: var(--op-font-mono);
-    font-size: 12px;
-    border: none !important;
-    outline: none !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search input::placeholder {
-    color: #9e9e9e !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .clear,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-marker {
-    color: var(--op-ink-soft) !important;
-    background: transparent !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .clear:hover,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-marker:hover {
-    color: #ffffff !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .hotkey-marker {
-    background: #141414 !important;
-    color: var(--op-ink-soft) !important;
-    border-color: #383838 !important;
-    border-radius: 0 !important;
-  }
-
-  /* Search results autocomplete popup */
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results {
-    background: #050505 !important;
-    border: 1px solid #383838 !important;
-    border-top: none !important;
-    border-radius: 0 !important;
-    color: #ffffff !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results:empty,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results:has(> .inner:empty) {
-    border: none !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .inner {
-    background: #050505 !important;
-    color: #ffffff !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .search-mode {
-    background: #0f0f0f !important;
-    color: var(--op-ink-soft) !important;
-    border-top: 1px solid #262626 !important;
-    border-bottom: 1px solid #262626 !important;
-    font-family: var(--op-font-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .search-mode:hover,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .search-mode.active {
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item {
-    background: #050505 !important;
-    border-top: 1px solid #262626 !important;
-    color: #ffffff !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item:hover,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item.active {
-    background: #1a1a1a !important;
-    color: #ffffff !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item .image img {
-    filter: none !important;
-    border: 1px solid #303030;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results a,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-link {
-    color: #ffffff !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item .line,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item .key,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item .value {
-    color: var(--op-ink-soft) !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-anime_status_tag,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-tag,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-user_rate {
-    background: #141414 !important;
-    border: 1px solid #404040 !important;
-    color: #ffffff !important;
-    border-radius: 0 !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .nothing_found,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .empty,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .searching,
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .global-search .search-results .b-ajax {
-    background: #050505 !important;
-    color: var(--op-ink-soft) !important;
-    font-family: var(--op-font-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .submenu {
-    background: #000000 !important;
-    border: 1px solid #383838 !important;
-    border-radius: 0 !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .submenu .legend {
-    background: #111111 !important;
-    color: #c2c2c2 !important;
-    border-bottom: 1px solid #262626 !important;
-    font-family: var(--op-font-mono);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .submenu a {
-    color: #ffffff !important;
-    font-family: var(--op-font-body);
-    font-size: 13px;
-    text-decoration: none !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .submenu a:hover {
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 .menu-dropdown.profile img {
-    border: 1px solid #4d4d4d;
-    border-radius: 50%;
-  }
-
-  /* ========================================================================
      05. SHARED EDITORIAL SUBHEADLINES & STRICT MONOCHROME MEDIA
      ======================================================================== */
   .profile-head[data-user-id="1524951"] .subheadline,
@@ -1210,12 +983,25 @@
 
   .profile-head[data-user-id="1524951"] ~ .profile-content .cc-friends,
   .profile-head[data-user-id="1524951"] ~ .profile-content .b-clubs {
-    gap: 8px;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start;
+    gap: 8px !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .cc-friends .b-user,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-clubs .b-club {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 !important;
   }
 
   .profile-head[data-user-id="1524951"] ~ .profile-content .cc-friends img {
-    width: 40px;
-    height: 40px;
+    display: block !important;
+    width: 38px !important;
+    height: 38px !important;
+    aspect-ratio: 1 / 1;
+    object-fit: cover !important;
     border: 1px solid #3c3c3c;
   }
 
@@ -1225,8 +1011,11 @@
   }
 
   .profile-head[data-user-id="1524951"] ~ .profile-content .b-clubs img {
-    width: 48px;
-    height: 48px;
+    display: block !important;
+    width: 48px !important;
+    height: 48px !important;
+    aspect-ratio: 1 / 1;
+    object-fit: cover !important;
     border: 1px solid #3c3c3c;
   }
 
@@ -1288,24 +1077,53 @@
     color: #c2c2c2;
   }
 
-  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement .border {
-    border: 2px solid #404040 !important;
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement img,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-badge img {
+    filter: grayscale(100%) contrast(1.12) brightness(0.92) !important;
+    transition: filter 0.2s var(--op-ease-ui);
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement:hover img,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-badge:hover img {
+    filter: grayscale(100%) contrast(1.22) brightness(1.06) !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement .c-image .title {
+    background: rgba(0, 0, 0, 0.82) !important;
+    color: #ffffff !important;
+    font-family: var(--op-font-body) !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+    padding: 3px 6px !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement .border,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement .border[style] {
+    border: 1px solid #404040 !important;
   }
 
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.level-1 .border,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.level-1 .border[style],
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.level-2 .border,
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.level-3 .border,
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement:hover .border {
     border-color: #ffffff !important;
   }
 
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-franchises {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-franchises .b-badge {
-    border: 1px solid #3c3c3c;
+    margin: 0 !important;
+    border: 1px solid #3c3c3c !important;
   }
 
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-franchises .b-badge.level-1,
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .cc-franchises .b-badge:hover {
-    border-color: #ffffff;
+    border-color: #ffffff !important;
   }
 
   /* ========================================================================
@@ -1793,11 +1611,6 @@
     width: 100%;
     border-left: none !important;
     border-right: none !important;
-  }
-
-  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-top_menu-v2 {
-    padding: 0 12px;
-    gap: 8px;
   }
 
   .p-profiles .profile-head[data-user-id="1524951"] {
