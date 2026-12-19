@@ -261,6 +261,11 @@
     overflow: visible;
   }
 
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .l-page,
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .l-page {
+    background-image: none !important;
+  }
+
   /* Primary inner wrapper inside <section class="l-page"> */
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .l-page > div {
     position: relative;
