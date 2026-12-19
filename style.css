@@ -2058,6 +2058,13 @@
     font-size: 12.5px;
   }
 
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) table.b-table.list-lines td.name .anons:empty,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) table.b-table.list-lines td.name .ongoing:empty,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) table.b-table.list-lines td.name .rewatches:empty,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) table.b-table.list-lines td.name .rate-text:empty {
+    display: none !important;
+  }
+
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) table.b-table.list-lines td.num {
     text-align: center;
     font-variant-numeric: tabular-nums;
