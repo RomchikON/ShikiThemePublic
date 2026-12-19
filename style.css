@@ -1620,6 +1620,132 @@
 }
 
 /* ==========================================================================
+   12A. 2K / QHD PROPORTIONAL SCALING (2560x1440 matches 1920x1080 scale x1.333)
+   ========================================================================== */
+@media (min-width: 2200px) {
+  :root {
+    --op-page-max: 1493px;
+    --op-beam1-h: 293px;
+    --op-beam2-h: 149px;
+    --op-diamond-size: 453px;
+    --op-wedge-w: 693px;
+    --op-wedge-h: 227px;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"])::before {
+    background-size: 533px 800px !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) {
+    font-size: 18px;
+  }
+
+  .profile-head[data-user-id="1524951"] {
+    padding: 0 36px 36px 36px;
+    gap: 32px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief {
+    margin: 0 -36px 0 -36px;
+    padding: 84px 42px 72px;
+    min-height: 480px;
+    gap: 28px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief .avatar,
+  .profile-head[data-user-id="1524951"] .c-brief .avatar > img {
+    width: 196px;
+    height: 196px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief header.head h1 {
+    font-size: 94px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-brief header.head .notice {
+    font-size: 17px;
+    gap: 16px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content {
+    padding: 36px;
+    gap: 36px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .cc-2.block {
+    gap: 32px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .c-column.c-left,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .c-column.c-right {
+    gap: 32px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-info,
+  .profile-head[data-user-id="1524951"] .c-history,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .lifetime.b-stats_bar,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .c-right .cc-2a > .c-column,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .c-right > .block,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block {
+    padding: 32px;
+  }
+
+  .profile-head[data-user-id="1524951"] .subheadline,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .subheadline,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity .title {
+    font-size: 18px;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name a,
+  .profile-head[data-user-id="1524951"] .b-stats_bar .stat_names .stat_name .size {
+    font-size: 17px;
+  }
+
+  .profile-head[data-user-id="1524951"] .b-stats_bar .bar {
+    height: 34px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry img {
+    width: 58px;
+    height: 82px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry .title .name-ru {
+    font-size: 18px;
+  }
+
+  .profile-head[data-user-id="1524951"] .c-history .entry .misc,
+  .profile-head[data-user-id="1524951"] .c-history .entry time.date {
+    font-size: 16px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .lifetime .title .value {
+    font-size: 32px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .lifetime .title .label,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .lifetime .times {
+    font-size: 15px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .activity .graph.vertical {
+    height: 158px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .cc-friends img {
+    width: 50px !important;
+    height: 50px !important;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .b-clubs img {
+    width: 64px !important;
+    height: 64px !important;
+  }
+}
+
+/* ==========================================================================
    12. RESPONSIVE BREAKPOINTS (1366px / 1023px / 767px / 390px)
    ========================================================================== */
 @media (max-width: 1366px) {
