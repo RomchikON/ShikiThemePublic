@@ -174,7 +174,7 @@
      Static B&W sinusoidal waves x moving perpendicular XOR diagonal stripes baked
      directly into a tiny repeating tile — zero mix-blend-mode overhead on 1080p/2K/4K/mobile.
      Note: if pasting style.css directly into Shikimori CSS settings (without @import),
-     loads opart-bg.webp / opart-bg-grey.webp directly from ShikiThemePublic */
+     replace https://raw.githubusercontent.com/RomchikON/ShikiThemePublic/main/opart-bg.webp with https://raw.githubusercontent.com/RomchikON/ShikiThemePublic/main/opart-bg.webp */
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"])::before,
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"])::before,
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"])::before {
@@ -384,6 +384,14 @@
     font-family: var(--op-font-mono);
     font-size: 13px;
     font-weight: 500;
+  }
+
+  .profile-head[data-user-id="1524951"] .subheadline::after,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .subheadline::after,
+  .profile-head[data-user-id="1524951"] .subheadline > a::before,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .subheadline > a::before {
+    content: none !important;
+    display: none !important;
   }
 
   /* Keep anime banners/posters, club icons, friend avatars & badges in full color
@@ -1143,6 +1151,7 @@
     width: 100% !important;
     min-width: 0 !important;
     margin: 0 !important;
+    background: #000000 !important;
   }
 
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .header {
@@ -1181,25 +1190,34 @@
     filter: grayscale(100%) contrast(1.22) brightness(1.06) !important;
   }
 
-  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement .c-image .title {
-    background: rgba(0, 0, 0, 0.82) !important;
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement .c-image .title,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement::after,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.is-badge::after {
+    background: rgba(0, 0, 0, 0.84) !important;
+    background-color: rgba(0, 0, 0, 0.84) !important;
     color: #ffffff !important;
     font-family: var(--op-font-body) !important;
     font-size: 11px !important;
     line-height: 1.25 !important;
     padding: 3px 6px !important;
+    text-shadow: none !important;
   }
 
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement .border,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement .c-image .inner .border,
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement .border[style] {
     border: 1px solid #404040 !important;
   }
 
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.level-1 .border,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.level-1 .c-image .inner .border,
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.level-1 .border[style],
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.level-2 .border,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.level-2 .c-image .inner .border,
   .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.level-3 .border,
-  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement:hover .border {
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement.level-3 .c-image .inner .border,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement:hover .border,
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements .b-achievement:hover .c-image .inner .border {
     border-color: #ffffff !important;
   }
 
@@ -1562,38 +1580,73 @@
     z-index: 30;
   }
 
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback .hover-activator,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback .hover-activator,
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback .hover-activator {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback .marker-positioner,
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback .marker-positioner,
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback .marker-positioner {
     background: #000000 !important;
+    background-color: #000000 !important;
+    background-image: none !important;
     border: 1px solid #404040 !important;
     border-left: none !important;
+    box-shadow: none !important;
     color: #ffffff !important;
     font-family: var(--op-font-mono);
     font-size: 12px;
   }
 
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback .marker-positioner::before,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback .marker-positioner::after,
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback .marker-positioner .marker-text,
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback .marker-positioner .marker-text::before,
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback .marker-positioner .marker-text::after,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback .marker-positioner::before,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback .marker-positioner::after,
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback .marker-positioner .marker-text,
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback .marker-positioner .marker-text::before,
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback .marker-positioner .marker-text::after,
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback .marker-positioner::before,
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback .marker-positioner::after,
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback .marker-positioner .marker-text,
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback .marker-positioner .marker-text::before,
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback .marker-positioner .marker-text::after {
     background: #000000 !important;
+    background-color: #000000 !important;
+    background-image: none !important;
+    box-shadow: none !important;
     color: #ffffff !important;
     border-color: #404040 !important;
   }
 
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback:hover .marker-positioner,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback:hover .marker-positioner::before,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback:hover .marker-positioner::after,
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback:hover .marker-positioner .marker-text,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback:hover .marker-positioner .marker-text::before,
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) .b-feedback:hover .marker-positioner .marker-text::after,
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback:hover .marker-positioner,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback:hover .marker-positioner::before,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback:hover .marker-positioner::after,
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback:hover .marker-positioner .marker-text,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback:hover .marker-positioner .marker-text::before,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback:hover .marker-positioner .marker-text::after,
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback:hover .marker-positioner,
-  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback:hover .marker-positioner .marker-text {
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback:hover .marker-positioner::before,
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback:hover .marker-positioner::after,
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback:hover .marker-positioner .marker-text,
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback:hover .marker-positioner .marker-text::before,
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-feedback:hover .marker-positioner .marker-text::after {
     background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
     color: #000000 !important;
   }
 
@@ -1620,25 +1673,51 @@
   }
 
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .l-page > div > header.head h1 a.back {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 10px;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    position: relative !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 30px !important;
+    padding: 5px 12px !important;
     margin: 0 !important;
-    border: 1px solid #404040;
-    background: #000000;
+    border: 1px solid #404040 !important;
+    background: #000000 !important;
     color: #ffffff !important;
-    font-family: var(--op-font-body);
-    font-size: 12px;
-    line-height: 1.2;
-    text-decoration: none;
+    font-family: var(--op-font-body) !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
     transition: background-color 0.16s var(--op-ease-ui), color 0.16s var(--op-ease-ui), border-color 0.16s var(--op-ease-ui);
   }
 
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .l-page > div > header.head h1 a.back::before,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .l-page > div > header.head h1 a.back::after {
+    position: static !important;
+    display: inline !important;
+    float: none !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    color: inherit !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+  }
+
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .l-page > div > header.head h1 a.back:hover {
-    background: #ffffff;
+    background: #ffffff !important;
     color: #000000 !important;
-    border-color: #ffffff;
+    border-color: #ffffff !important;
   }
 
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-breadcrumbs {
@@ -1666,9 +1745,15 @@
 
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .menu-slide-outer,
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .menu-slide-inner {
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
     margin: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
+    transform: none !important;
   }
 
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .menu-slide-inner {
@@ -1692,15 +1777,18 @@
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-options-floated.mylist {
     float: none !important;
     position: static !important;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    gap: 6px !important;
     margin: 0 0 18px 0 !important;
   }
 
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-options-floated.mylist a.b-link {
     display: inline-flex;
     align-items: center;
+    gap: 6px;
     padding: 6px 12px;
     margin: 0 !important;
     background: #000000;
@@ -1713,6 +1801,12 @@
     letter-spacing: 0.06em;
     text-decoration: none;
     transition: background-color 0.16s var(--op-ease-ui), color 0.16s var(--op-ease-ui), border-color 0.16s var(--op-ease-ui);
+  }
+
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-options-floated.mylist a.b-link::before,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-options-floated.mylist a.b-link::after {
+    content: none !important;
+    display: none !important;
   }
 
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-options-floated.mylist a.b-link:hover,
@@ -1763,24 +1857,38 @@
     transform: translateY(-3px);
   }
 
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .l-content > .subheadline::after,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .list-groups header .subheadline::after,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .subheadline::after {
+    content: none !important;
+    display: none !important;
+  }
+
   /* View switcher (lines / posters) */
-  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .subheadline-buttons {
-    margin: 0 0 6px 0;
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .subheadline-buttons,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .subheadline-buttons {
+    position: static !important;
+    float: none !important;
+    margin: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
   }
 
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-list_switchers {
     display: inline-flex;
-    gap: 4px;
+    gap: 6px;
   }
 
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) .b-list_switchers .switcher {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
     border: 1px solid #333333 !important;
     background: #000000 !important;
     color: #c2c2c2 !important;
-    padding: 4px 6px !important;
     transition: background-color 0.16s var(--op-ease-ui), color 0.16s var(--op-ease-ui), border-color 0.16s var(--op-ease-ui);
   }
 
@@ -2007,16 +2115,25 @@
     font-weight: 600;
   }
 
-  /* Sidebar: avatar, mini-charts, genres & studios */
-  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu > .block {
+  /* Sidebar: avatar, mini-charts, genres, studios, recommendations & filters */
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu > .block,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .block {
     margin: 0 0 20px 0 !important;
     padding: 18px;
     background: #000000;
     border: 1px solid #303030;
   }
 
-  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu > .block:empty {
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu > .block:empty,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .block:empty {
     display: none;
+  }
+
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .block.avatar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 14px !important;
   }
 
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .block.avatar img {
@@ -2041,14 +2158,32 @@
     margin-bottom: 0 !important;
   }
 
-  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .bar.simple.horizontal .x_label {
-    color: #c2c2c2 !important;
-    font-size: 12px;
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .bar.simple.horizontal .line {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 0 5px 0 !important;
   }
 
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .bar.simple.horizontal .bar-container {
+    flex: 1 1 auto !important;
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
     background: #141414 !important;
     border: 1px solid #2a2a2a;
+  }
+
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .bar.simple.horizontal .x_label {
+    flex: 0 0 68px !important;
+    float: none !important;
+    width: 68px !important;
+    margin: 0 !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+    order: 2 !important;
+    color: #c2c2c2 !important;
+    font-size: 11.5px !important;
   }
 
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .bar.simple.horizontal .bar {
@@ -2058,6 +2193,68 @@
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .bar.simple.horizontal .bar .value {
     color: #000000 !important;
     font-weight: 700;
+  }
+
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .b-list li {
+    list-style: none !important;
+    position: relative !important;
+    padding-left: 12px !important;
+    margin: 0 0 6px 0 !important;
+  }
+
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .b-list li::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0.62em !important;
+    width: 4px !important;
+    height: 4px !important;
+    background: #ffffff !important;
+    border: none !important;
+    color: #ffffff !important;
+  }
+
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .b-list li a {
+    color: #c2c2c2 !important;
+    text-decoration: none;
+  }
+
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .b-list li a:hover {
+    color: #ffffff !important;
+  }
+
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .subheadline.c-filters-head {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .subheadline.c-filters-head span {
+    float: none !important;
+    margin: 0 !important;
+    text-align: left !important;
+    flex: 0 1 auto !important;
+  }
+
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu select,
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu input[type="text"],
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu input[type="search"] {
+    width: 100%;
+    padding: 7px 10px;
+    background: #080808 !important;
+    color: #ffffff !important;
+    border: 1px solid #3c3c3c !important;
+    border-radius: 0 !important;
+    font-family: var(--op-font-body);
+    font-size: 12.5px;
+  }
+
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu label {
+    color: #c2c2c2 !important;
+  }
+
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu input[type="checkbox"],
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu input[type="radio"] {
+    accent-color: #ffffff;
   }
 
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) aside.l-menu .stat-categories {
@@ -2108,25 +2305,51 @@
   }
 
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .l-page > div > header.head h1 a.back {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 10px;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    position: relative !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 30px !important;
+    padding: 5px 12px !important;
     margin: 0 !important;
-    border: 1px solid #404040;
-    background: #000000;
+    border: 1px solid #404040 !important;
+    background: #000000 !important;
     color: #ffffff !important;
-    font-family: var(--op-font-body);
-    font-size: 12px;
-    line-height: 1.2;
-    text-decoration: none;
+    font-family: var(--op-font-body) !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
     transition: background-color 0.16s var(--op-ease-ui), color 0.16s var(--op-ease-ui), border-color 0.16s var(--op-ease-ui);
   }
 
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .l-page > div > header.head h1 a.back::before,
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .l-page > div > header.head h1 a.back::after {
+    position: static !important;
+    display: inline !important;
+    float: none !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    color: inherit !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+  }
+
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .l-page > div > header.head h1 a.back:hover {
-    background: #ffffff;
+    background: #ffffff !important;
     color: #000000 !important;
-    border-color: #ffffff;
+    border-color: #ffffff !important;
   }
 
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-breadcrumbs {
@@ -2156,7 +2379,7 @@
     align-items: center;
     gap: 10px;
     margin: 0 0 22px 0 !important;
-    padding: 0 0 12px 0 !important;
+    padding: 0 0 14px 0 !important;
     background: transparent !important;
     border: none !important;
     border-bottom: 1px solid #303030 !important;
@@ -2180,20 +2403,34 @@
     transform: translateY(-3px);
   }
 
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) h2.subheadline::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-options-floated {
+    margin-top: -3px !important;
+  }
+
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-options-floated a {
     display: inline-flex;
     align-items: center;
-    padding: 5px 12px;
+    padding: 4px 11px;
     border: 1px solid #404040;
     background: #000000;
     color: #ffffff !important;
     font-family: var(--op-font-body);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     text-decoration: none;
     transition: background-color 0.16s var(--op-ease-ui), color 0.16s var(--op-ease-ui), border-color 0.16s var(--op-ease-ui);
+  }
+
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-options-floated a::after {
+    content: none !important;
+    display: none !important;
   }
 
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-options-floated a:hover {
@@ -2204,7 +2441,7 @@
 
   /* Date group headers */
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .history-page .mischeadline {
-    margin: 24px 0 0 0 !important;
+    margin: 20px 0 0 0 !important;
     padding: 9px 14px !important;
     background: #0a0a0a !important;
     border: 1px solid #303030 !important;
@@ -2303,29 +2540,51 @@
   }
 
   /* Pagination */
-  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-postloader {
-    margin-top: 24px !important;
-    text-align: center;
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-postloader,
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-postloader.collapsed {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    height: auto !important;
+    min-height: 44px !important;
+    margin: 24px 0 0 0 !important;
+    padding: 12px 16px !important;
+    background: #080808 !important;
+    background-color: #080808 !important;
+    border: 1px solid #303030 !important;
+    color: #888888 !important;
+    font-family: var(--op-font-body) !important;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
   }
 
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-postloader a.prev,
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-postloader .prev,
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-postloader a.next,
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-postloader .next {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 26px;
+    position: static !important;
+    float: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 9px 22px !important;
+    margin: 0 !important;
     background: #000000 !important;
     border: 1px solid #ffffff !important;
     color: #ffffff !important;
-    font-family: var(--op-font-body);
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
+    font-family: var(--op-font-body) !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
     transition: background-color 0.16s var(--op-ease-ui), color 0.16s var(--op-ease-ui);
   }
 
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-postloader a.prev:hover,
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-postloader .prev:hover,
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-postloader a.next:hover,
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) .b-postloader .next:hover {
     background: #ffffff !important;
@@ -2521,9 +2780,16 @@
   .profile-head[data-user-id="1524951"] ~ .profile-content .activity,
   .profile-head[data-user-id="1524951"] ~ .profile-content .c-right .cc-2a > .c-column,
   .profile-head[data-user-id="1524951"] ~ .profile-content .c-right > .block,
-  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements,
-  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block {
+  .profile-head[data-user-id="1524951"] ~ .profile-content .block.achievements {
     padding: 32px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .se-manifesto {
+    padding: 68px 36px;
+  }
+
+  .profile-head[data-user-id="1524951"] ~ .profile-content .about.block .se-quote {
+    font-size: 28px;
   }
 
   .profile-head[data-user-id="1524951"] .subheadline,
