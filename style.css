@@ -174,7 +174,7 @@
      Static B&W sinusoidal waves x moving perpendicular XOR diagonal stripes baked
      directly into a tiny repeating tile — zero mix-blend-mode overhead on 1080p/2K/4K/mobile.
      Note: if pasting style.css directly into Shikimori CSS settings (without @import),
-     loads opart-bg.webp directly from ShikiThemePublic */
+     loads opart-bg.webp / opart-bg-grey.webp directly from ShikiThemePublic */
   body.p-profiles-show:has(.profile-head[data-user-id="1524951"])::before,
   body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"])::before,
   body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"])::before {
@@ -187,6 +187,12 @@
     background-image: url("https://raw.githubusercontent.com/RomchikON/ShikiThemePublic/main/opart-bg.webp") !important;
     background-size: 400px 600px !important;
     background-repeat: repeat !important;
+  }
+
+  /* Calm dark-grey tile (#000000 / #484848) for functional List & History pages only */
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"])::before,
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"])::before {
+    background-image: url("https://raw.githubusercontent.com/RomchikON/ShikiThemePublic/main/opart-bg-grey.webp") !important;
   }
 
   /* ========================================================================
