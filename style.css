@@ -492,7 +492,8 @@
   }
 
   .profile-head[data-user-id="1524951"] .c-brief header.head .notice > span:last-child::after {
-    display: none;
+    content: none !important;
+    display: none !important;
   }
 
   .profile-head[data-user-id="1524951"] .c-brief header.head .notice .dotted {
