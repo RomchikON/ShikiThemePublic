@@ -170,6 +170,28 @@
     text-shadow: none;
   }
 
+  /* Custom Dual-Ring Cursor (Variant 1: circle + center dot, readable on B&W) */
+  html:has(body.p-profiles-show .profile-head[data-user-id="1524951"]),
+  html:has(body.p-user_rates .l-page header.head h1 a[href="/RomchikON"]),
+  html:has(body.p-user_histories .l-page header.head h1 a[href="/RomchikON"]),
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]),
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]),
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) {
+    cursor: url("https://raw.githubusercontent.com/RomchikON/ShikiThemePublic/main/cursor-default.png") 16 16, auto;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) :is(a, a *, button, button *, [role="button"], input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"], select, summary, .action, .switcher, .b-link, .b-link *, .order-control, .b-spoiler_block > span, .b-shiki_editor-v2 .menubar .icon, .b-feedback .marker-positioner, .b-feedback .marker-text),
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) :is(a, a *, button, button *, [role="button"], input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"], select, summary, .action, .switcher, .b-link, .b-link *, .order-control, .b-feedback .marker-positioner, .b-feedback .marker-text),
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) :is(a, a *, button, button *, [role="button"], input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"], select, summary, .action, .switcher, .b-link, .b-link *, .b-feedback .marker-positioner, .b-feedback .marker-text) {
+    cursor: url("https://raw.githubusercontent.com/RomchikON/ShikiThemePublic/main/cursor-pointer.png") 16 16, pointer !important;
+  }
+
+  body.p-profiles-show:has(.profile-head[data-user-id="1524951"]) :is(input[type="text"], input[type="search"], textarea, [contenteditable="true"], .ProseMirror),
+  body.p-user_rates:has(.l-page header.head h1 a[href="/RomchikON"]) :is(input[type="text"], input[type="search"], textarea, [contenteditable="true"]),
+  body.p-user_histories:has(.l-page header.head h1 a[href="/RomchikON"]) :is(input[type="text"], input[type="search"], textarea, [contenteditable="true"]) {
+    cursor: text !important;
+  }
+
   /* Op-Art Background: pre-rendered 60fps seamless lossless WebP tile (800x1200 @ 2x Retina)
      Static B&W sinusoidal waves x moving perpendicular XOR diagonal stripes baked
      directly into a tiny repeating tile — zero mix-blend-mode overhead on 1080p/2K/4K/mobile.
